@@ -520,6 +520,8 @@ h1,h2,h3{margin:0;line-height:1.08;font-weight:700}
 .tog:checked{background:#3d5fd9}
 .tog:checked::before{transform:translateX(-26px)}
 .tip{font-size:15px;color:var(--ink2);line-height:1.5;margin:14px 0}
+.tip a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.tip .names{display:block;margin:6px 0 8px;font-size:13px;line-height:1.45;text-align:right}
 .sbtn{padding:10px 16px;border-radius:14px;background:var(--paper2);color:var(--ink);box-shadow:0 3px 0 var(--edge);font-size:16px;font-weight:600}
 .sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 .danger{color:#b3284b}
@@ -542,7 +544,7 @@ h1,h2,h3{margin:0;line-height:1.08;font-weight:700}
     <div class="row"><span>הקול</span><select id="oSrc" aria-label="הקול"><option value="rec">הקול הקסום (מוקלט)</option><option value="device">הקול של המכשיר</option></select><button class="sbtn" id="oTry">נסו</button></div>
     <div class="row" id="oDevRow"><span>קול המכשיר</span><select id="oVoiceSel" aria-label="בחירת קול המכשיר"></select></div>
     <label class="row"><span>להתעלם מכף היד כשכותבים עם עיפרון</span><input type="checkbox" class="tog" id="oPalm"></label>
-    <p class="tip">צורות הבובות והלבנים מספריית החלקים LDraw (ldraw.org, רישיון CC BY 4.0), וחלק מהשיער פוסל במיוחד למשחק. התלת־ממד מצויר עם three.js (רישיון MIT).</p>
+    <p class="tip">צורות הבובות, השיער והלבנים והדפסי הפנים לקוחים מספריית החלקים <a href="https://library.ldraw.org" target="_blank" rel="noopener">LDraw</a>, ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. במשחק הם הומרו לגופים תלת־ממדיים, הוחלקו והותאמו לבובה, והדפסי הפנים נפרשו לציור על הראש. יצרו אותם:<span class="names" dir="ltr">Alex Taylor, Chris Dee, Damien Roux, Donald Sutter, Gerald Lasser, James Jessiman, John Riley, Lisa Winter, Magnus Forsberg, Mark Kennedy, Massimo Maso, Max Martin Richter, Michael Heidemann, Niels Karsdorp, Orion Pobursky, Owen Burgoyne, Paul Easter, Philippe Hurbain, Steffen, Steve Bliss, Takeshi Takahashi, Tore Eriksson, Willy Tschager</span>התלת־ממד מצויר עם three.js (רישיון MIT).</p>
     <p class="tip">הקול הקסום הוקלט מראש עם מודל דיבור שרץ על המחשב, כך שהוא נשמע אותו דבר בכל מכשיר. אם הוא לא נטען, המשחק עובר לבד לקול של המכשיר.</p>
     <div class="mrow"><button class="ghost danger" id="oReset">איפוס הכוכבים</button><button class="cta" id="oClose">סגירה</button></div>
   </div>
@@ -1129,7 +1131,7 @@ $('go').addEventListener('click',()=>{
   renderHub();show('hub');say(['P'+pp.id+'h']);prefetch([...GENERIC,'P'+pp.id+'g','P'+pp.id+'w']);
 });
 /* the doll and brick game: loaded the first time it is opened (three.js and the part shapes) */
-const DOLLS_JS='./dolls.66e64c7f.js',PARTS_BIN='./parts.9a4f62da.txt';
+const DOLLS_JS='./dolls.e9413f00.js',PARTS_BIN='./parts.79dc9d71.txt';
 let DZ=null,dzBusy=false;
 const snap=(k=1)=>{bell(2349*k,0,.06,.07);bell(1568*k,.018,.07,.12)};
 $('goD').addEventListener('click',async()=>{
